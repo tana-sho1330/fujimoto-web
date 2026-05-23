@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社藤本鉄工所 | 安心と信頼のモノづくり</title>
+    <style>
+        /* -------------------------------------------
+           1. 基本設定・共通スタイル
+        ------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* ヘッダー高に合わせて微調整 */
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            line-height: 1.7;
+            color: #333333;
+            background-color: #fcfcfc;
+            padding-top: 80px; /* ヘッダー高に合わせて微調整 */
+        }
+        a {
+            color: #0d3b66;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        a:hover {
+            opacity: 0.8;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0 60px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 35px;
+            color: #0d3b66;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #f4d35e;
+        }
+
+        /* -------------------------------------------
+           固定ナビゲーション（ロゴマーク対応版）
+        ------------------------------------------- */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px; /* ロゴがきれいに収まるよう80pxに拡張 */
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            position: relative;
+        }
+        
+        /* ロゴ周りのスタイル */
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        .nav-logo-img {
+            height: 54px; /* ロゴマークの表示サイズ設定 */
+            width: auto;
+            object-fit: contain;
+        }
+        
+        /* PC用メニュー表示 */
+        .nav-tabs {
+            display: flex;
+            height: 100%;
+        }
+        .nav-tabs li {
+            height: 100%;
+        }
+        .nav-tabs a {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            height: 100%;
+            color: #555555;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tabs a:hover {
+            color: #0d3b66;
+            background-color: #f7f9fa;
+            border-bottom: 3px solid #0d3b66;
+            opacity: 1;
+        }
+
+        /* スマホ用ハンバーガーボタン */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1100;
+        }
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background-color: #0d3b66;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        /* -------------------------------------------
+           ① ヒーロー / トップ
+        ------------------------------------------- */
+        .hero {
+            background: linear-gradient(135deg, rgba(13, 59, 102, 0.75) 0%, rgba(26, 43, 76, 0.75) 100%), 
+                        url('会社外観2.jpg') no-repeat center center / cover;
+            color: #ffffff;
+            padding: 140px 0;
+            text-align: center;
+            position: relative;
+        }
+        .hero-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #f4d35e;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 1px solid #f4d35e;
+            padding-bottom: 5px;
+        }
+        .hero-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            letter-spacing: 0.05em;
+        }
+        .hero-description {
+            font-size: 1.05rem;
+            color: #f0f4f8;
+            margin-bottom: 35px;
+        }
+        .hero-btn {
+            display: inline-block;
+            background-color: #f4d35e;
+            color: #0d3b66;
+            font-weight: bold;
+            padding: 14px 35px;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            background-color: #f0c83c;
+            opacity: 1;
+        }
+
+        /* -------------------------------------------
+           ② 会社概要
+        ------------------------------------------- */
+        .profile {
+            background-color: #ffffff;
+        }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .profile-table th, .profile-table td {
+            padding: 14px;
+            border-bottom: 1px solid #dddddd;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .profile-table th {
+            background-color: #f7f9fa;
+            color: #0d3b66;
+            width: 30%;
+            white-space: nowrap;
+        }
+        .map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border: 1px solid #dddddd;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            min-height: 300px;
+        }
+
+        /* -------------------------------------------
+           ③ 事業内容 / 製品 / サービス (藤本鉄工所)
+        ------------------------------------------- */
+        .services {
+            background-color: #f4f7f6;
+        }
+        .services-lead {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.05rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .service-card {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-top: 4px solid #0d3b66;
+        }
+        .service-card h3 {
+            font-size: 1.2rem;
+            color: #0d3b66;
+            margin-bottom: 12px;
+        }
+        
+        /* 主要設備ブロック */
+        .equipment-block {
+            background-color: #ffffff;
+            padding: 30px 20px;
+            border-radius: 6px;
+            border: 1px solid #e1e6eb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .equipment-block h3 {
+            font-size: 1.3rem;
+            color: #0d3b66;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .equipment-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .equipment-item {
+            background-color: #f7f9fa;
+            padding: 15px 10px;
+            border-radius: 4px;
+            border: 1px solid #eef2f3;
+            text-align: center;
+        }
+        .equipment-item.highlight {
+            border: 2px solid #0d3b66;
+            background-color: #f0f4f8;
+        }
+        .equipment-name {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .equipment-count {
+            color: #0d3b66;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .equipment-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .equipment-photo-card {
+            background-color: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            border: 1px solid #e1e6eb;
+        }
+        .equipment-photo-wrapper {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background-color: #eaeaea;
+        }
+        .equipment-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .equipment-photo-caption {
+            background-color: #0d3b66;
+            color: #ffffff;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        /* -------------------------------------------
+           ④ 当社の強み / 実績 (藤本鉄工所)
+        ------------------------------------------- */
+        .strengths {
+            background-color: #ffffff;
+        }
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .strength-card {
+            background-color: #fcfcfc;
+            padding: 25px;
+            border-left: 5px solid #f4d35e;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .strength-num {
+            font-size: 1.4rem;
+            color: #f4d35e;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .strength-card h3 {
+            font-size: 1.2rem;
+            color: #0d3b66;
+            margin-bottom: 12px;
+        }
+        
+        /* 製品実績フォトギャラリー */
+        .gallery-block {
+            margin-bottom: 50px;
+        }
+        .gallery-block h3 {
+            font-size: 1.3rem;
+            color: #0d3b66;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            background-color: #fcfcfc;
+            border: 1px solid #e1e6eb;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .gallery-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: #eaeaea;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-img-wrapper img {
+            transform: scale(1.05);
+        }
+        .gallery-caption {
+            padding: 12px;
+            font-weight: bold;
+            text-align: center;
+            color: #333333;
+            background-color: #ffffff;
+            border-top: 1px solid #e1e6eb;
+            font-size: 0.95rem;
+        }
+
+        .clients-block {
+            background-color: #f7f9fa;
+            padding: 30px 20px;
+            border-radius: 6px;
+        }
+        .clients-block h3 {
+            font-size: 1.2rem;
+            color: #0d3b66;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .clients-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .clients-list li {
+            background-color: #ffffff;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            border: 1px solid #e1e6eb;
+            text-align: center;
+        }
+
+        /* -------------------------------------------
+           ⑤ グループ企業紹介
+        ------------------------------------------- */
+        .group-company {
+            background-color: #f4f7f6;
+        }
+        .group-card {
+            background: #ffffff;
+            border: 1px solid #e1e6eb;
+            border-radius: 8px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+        .group-header {
+            border-bottom: 2px solid #0d3b66;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .group-title {
+            font-size: 1.4rem;
+            color: #0d3b66;
+            font-weight: bold;
+        }
+        .group-relation {
+            background-color: #0d3b66;
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        .group-intro-text {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            color: #444444;
+        }
+        .group-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .group-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .group-info-table th, .group-info-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 0.9rem;
+        }
+        .group-info-table th {
+            background-color: #f1f5f9;
+            color: #0d3b66;
+            width: 35%;
+            text-align: left;
+        }
+        .group-feature-box {
+            background-color: #fcfcfc;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+            padding: 20px;
+            border-left: 5px solid #f4d35e;
+        }
+        .group-feature-box h4 {
+            color: #0d3b66;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .group-feature-box ul {
+            list-style: disc;
+            padding-left: 18px;
+        }
+        .group-feature-box ul li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .group-products-block {
+            margin-top: 35px;
+        }
+        .group-products-title {
+            font-size: 1.2rem;
+            color: #0d3b66;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-left: 4px solid #f4d35e;
+            padding-left: 10px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-item {
+            background-color: #ffffff;
+            border: 1px solid #e1e6eb;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-img-wrapper {
+            width: 100%;
+            aspect-ratio: 1.2 / 1;
+            background-color: #f7f9fa;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid #e1e6eb;
+        }
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .product-item:hover .product-img-wrapper img {
+            transform: scale(1.05);
+        }
+        .product-text-area {
+            padding: 15px;
+            flex-grow: 1;
+        }
+        .product-caption {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #0d3b66;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #555555;
+            line-height: 1.5;
+        }
+
+        /* -------------------------------------------
+           ⑥ お問い合わせ
+        ------------------------------------------- */
+        .contact {
+            background-color: #0d3b66;
+            color: #ffffff;
+        }
+        .contact .section-title {
+            color: #ffffff;
+        }
+        .contact-lead {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 1rem;
+        }
+        .contact-info-box {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 25px 15px;
+            border-radius: 6px;
+            margin-bottom: 35px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+        }
+        .contact-staff {
+            font-size: 1.05rem;
+            color: #f4d35e;
+            margin-bottom: 5px;
+        }
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+            padding: 16px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn-tel {
+            background-color: #ffffff;
+            color: #0d3b66;
+        }
+        .btn-email {
+            background-color: #f4d35e;
+            color: #0d3b66;
+        }
+        .fax-text {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        /* -------------------------------------------
+           ⑦ フッター
+        ------------------------------------------- */
+        .footer {
+            background-color: #0a2540;
+            color: #94a3b8;
+            padding: 40px 0 25px;
+            font-size: 0.85rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .footer-company h4 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+        .footer-info p {
+            margin-bottom: 6px;
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+            font-size: 0.75rem;
+        }
+
+        /* ===========================================
+           📱 スマートフォン・タブレット向け調整
+        =========================================== */
+        @media (max-width: 950px) {
+            /* スマホ・タブレット用：高さを少しコンパクトに */
+            .nav-bar {
+                height: 70px;
+            }
+            body {
+                padding-top: 70px;
+            }
+            html {
+                scroll-padding-top: 70px;
+            }
+            .nav-logo-img {
+                height: 44px; /* スマホ用にロゴサイズをやや縮小 */
+            }
+
+            /* ハンバーガーボタン表示 */
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* スマホ用メニュー構造 */
+            .nav-tabs {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                height: auto;
+                background-color: #ffffff;
+                flex-direction: column;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                border-top: 1px solid #eeeeee;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.3s ease;
+            }
+
+            .nav-tabs.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .nav-tabs li {
+                width: 100%;
+                height: auto;
+            }
+
+            .nav-tabs a {
+                padding: 15px 20px;
+                width: 100%;
+                border-bottom: 1px solid #f0f0f0;
+                border-left: 4px solid transparent;
+            }
+
+            .nav-tabs a:hover {
+                border-bottom: 1px solid #f0f0f0;
+                border-left: 4px solid #0d3b66;
+                background-color: #f7f9fa;
+            }
+
+            /* 三本線のアニメーション */
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            .hero { padding: 100px 0; }
+            .hero-title { font-size: 1.8rem; }
+            .section-title { font-size: 1.5rem; }
+            section { padding: 60px 0 40px; }
+        }
+
+        @media (min-width: 600px) {
+            .contact-buttons {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo-link">
+                <img src="logo.png" alt="株式会社藤本鉄工所" class="nav-logo-img">
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="メニューを開閉する">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-tabs" id="navTabs">
+                <li><a href="#hero">トップ</a></li>
+                <li><a href="#profile">会社概要</a></li>
+                <li><a href="#services">事業内容</a></li>
+                <li><a href="#strengths">当社の強み・実績</a></li>
+                <li><a href="#group">グループ企業</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="hero-inner">
+            <span class="hero-tagline">高品質を任せられる安心信頼のある工場</span>
+            <h1 class="hero-title">高品質を任せられる、<br>安心と信頼のモノづくり。</h1>
+            <p class="hero-description">
+                昭和27年の創業より培った確かな金属加工技術。<br>
+                特殊加工ボルト・ナットから精密螺子部品まで、高度なクオリティでお応えします。
+            </p>
+            <a href="#contact" class="hero-btn">お問い合わせはこちら</a>
+        </div>
+    </header>
+
+    <section id="profile" class="profile">
+        <div class="container">
+            <h2 class="section-title">会社概要</h2>
+            <div class="profile-grid">
+                <div>
+                    <table class="profile-table">
+                        <tr>
+                            <th>会社名</th>
+                            <td>株式会社藤本鉄工所</td>
+                        </tr>
+                        <tr>
+                            <th>代表取締役</th>
+                            <td>藤本 啓子</td>
+                        </tr>
+                        <tr>
+                            <th>取締役専務</th>
+                            <td>藤本 哲平</td>
+                        </tr>
+                        <tr>
+                            <th>創業年</th>
+                            <td>昭和27年（1952年）</td>
+                        </tr>
+                        <tr>
+                            <th>従業員数</th>
+                            <td>17人（男性11人：女性6人）</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.496351905382!2d133.8324391761184!3d34.64216578635064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3553ff0c1f975197%3A0xe7beeed33fdbf8e5!2zKOagqinol6TmnKzpiYTlt6XmiYA!5e0!3m2!1sja!2sjp!4v1779513330081!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">事業内容 ・ 取扱品目</h2>
+            <p class="services-lead">
+                長年培った確かなノウハウのもと、自動車や産業機械、各種プラントなど、幅広い分野を支える精密な金属加工を展開しています。
+            </p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>金属加工</h3>
+                    <p>最適な設備と高度な技術を掛け合わせ、多種多様な金属素材に対する切削・切断等の精密加工を行います。</p>
+                </div>
+                <div class="service-card">
+                    <h3>特殊加工ボルト・ナット</h3>
+                    <p>規格品では対応できない特殊形状や、高精度・高強度が求められるボルトやナットを設計・製作いたします。</p>
+                </div>
+                <div class="service-card">
+                    <h3>精密螺子（ねじ）部品製作</h3>
+                    <p>寸法の狂いが許されない重要なネジ部品を、最新のCNC旋盤などを用いて、1ミクロン単位のこだわりで仕上げます。</p>
+                </div>
+            </div>
+
+            <div class="equipment-block">
+                <h3>主要設備一覧</h3>
+                
+                <div class="equipment-list-grid">
+                    <div class="equipment-item highlight">
+                        <span class="equipment-name">NC / CNC旋盤</span>
+                        <span class="equipment-count">10台</span>
+                    </div>
+                    <div class="equipment-item highlight">
+                        <span class="equipment-name">マシニングセンタ</span>
+                        <span class="equipment-count">5台</span>
+                    </div>
+                    <div class="equipment-item">
+                        <span class="equipment-name">汎用旋盤</span>
+                        <span class="equipment-count">2台</span>
+                    </div>
+                    <div class="equipment-item">
+                        <span class="equipment-name">その他 一式</span>
+                    </div>
+                </div>
+
+                <div class="equipment-photos-grid">
+                    <div class="equipment-photo-card">
+                        <div class="equipment-photo-wrapper">
+                            <img src="nc_lathe.jpg" alt="主要設備のNC/CNC旋盤">
+                        </div>
+                        <div class="equipment-photo-caption">主要設備：NC / CNC旋盤 (計10台稼働)</div>
+                    </div>
+                    
+                    <div class="equipment-photo-card">
+                        <div class="equipment-photo-wrapper">
+                            <img src="machining_center.jpg" alt="主要設備のマシニングセンタ">
+                        </div>
+                        <div class="equipment-photo-caption">主要設備：マシニングセンタ (計5台稼働)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="strengths" class="strengths">
+        <div class="container">
+            <h2 class="section-title">当社の強み ・ 実績</h2>
+            
+            <div class="strengths-grid">
+                <div class="strength-card">
+                    <span class="strength-num">01</span>
+                    <h3>安心と信頼の品質</h3>
+                    <p>大手優良企業様との長年のお取引実績が品質の証です。徹底した検査体制で不良品を出しません。</p>
+                </div>
+                <div class="strength-card">
+                    <span class="strength-num">02</span>
+                    <h3>笑顔で安心して働ける環境</h3>
+                    <p>「社員一人一人がやりがいのある、笑顔で安心して働ける工場」を理念とし、強固なチームワークで安定した納期を実現します。</p>
+                </div>
+                <div class="strength-card">
+                    <span class="strength-num">03</span>
+                    <h3>環境汚染に心配れる工場</h3>
+                    <p>持続可能なモノづくりへの責任として、廃棄物の適切な処理、環境負荷の低減に努めたクリーンな工場運営を徹底しています。</p>
+                </div>
+            </div>
+
+            <div class="gallery-block">
+                <h3>製品加工実績</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="gallery-img-wrapper">
+                            <img src="製品実績1.jpg" alt="製品実績1">
+                        </div>
+                        <div class="gallery-caption">特殊加工ボルト</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-img-wrapper">
+                            <img src="製品実績2.jpg" alt="製品実績2">
+                        </div>
+                        <div class="gallery-caption">精密螺子部品</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-img-wrapper">
+                            <img src="製品実績3.jpg" alt="製品実績3">
+                        </div>
+                        <div class="gallery-caption">特殊ナット・金物加工</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clients-block">
+                <h3>主な取引先企業（順遅・敬称略）</h3>
+                <ul class="clients-list">
+                    <li>株式会社日本製鋼所</li>
+                    <li>モリマシナリー株式会社</li>
+                    <li>株式会社森川ゲージ製作所</li>
+                    <li>株式会社芳上鉄工所</li>
+                    <li>株式会社琴浦製作所</li>
+                    <li>株式会社大熊製作所</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="group" class="group-company">
+        <div class="container">
+            <h2 class="section-title">グループ企業のご紹介</h2>
+            
+            <div class="group-card">
+                <div class="group-header">
+                    <div class="group-title">株式会社フジリンク</div>
+                    <span class="group-relation">藤本鉄工所 グループ企業</span>
+                </div>
+                
+                <p class="group-intro-text">
+                    株式会社フジリンクは、優れた産業機械関連製品の提供を通じて、モノづくりの現場や大型プラントの確実な施工・保全を広くサポートしています。
+                </p>
+                
+                <div class="group-details-grid">
+                    <div>
+                        <table class="group-info-table">
+                            <tr>
+                                <th>会社名</th>
+                                <td>株式会社フジリンク</td>
+                            </tr>
+                            <tr>
+                                <th>代表取締役</th>
+                                <td>藤本 哲平</td>
+                            </tr>
+                            <tr>
+                                <th>問合せ担当者</th>
+                                <td>角藤（かくとう）</td>
+                            </tr>
+                            <tr>
+                                <th>関連連携</th>
+                                <td>藤本鉄工所とのネットワークによる迅速な連携</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="group-feature-box">
+                        <h4>主要取扱・販売品目</h4>
+                        <ul>
+                            <li><strong>日本プララド製品の販売</strong>
+                                <br><small style="color:#666;">（大型ボルト締結工具、油圧トルクレンチ等を取り扱っております）</small>
+                            </li>
+                            <li>各種産業用工具・資材の選定・提案</li>
+                            <li>トータルでの治具・締結ソリューションの提供</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="group-products-block">
+                    <h3 class="group-products-title">フジリンク 主要取扱製品ラインナップ</h3>
+                    
+                    <div class="product-grid">
+                        <div class="product-item">
+                            <div class="product-img-wrapper">
+                                <img src="tsurezero_washer.jpg" alt="つれゼロワッシャー">
+                            </div>
+                            <div class="product-text-area">
+                                <div class="product-caption">つれゼロワッシャー</div>
+                                <p class="product-desc">ボルト締結時の「連れ回り」を効果的に防止する高機能ワッシャー。確実な施工と作業効率の向上を実現します。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-img-wrapper">
+                                <img src="bollock_nut.jpg" alt="ボルロックナット">
+                            </div>
+                            <div class="product-text-area">
+                                <div class="product-caption">ボルロックナット</div>
+                                <p class="product-desc">過酷な振動や衝撃が加わる環境下でも緩まない、強固なロック性能を持つ高信頼性特殊ナットです。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-img-wrapper">
+                                <img src="bollock_washer.jpg" alt="ボルロックワッシャ">
+                            </div>
+                            <div class="product-text-area">
+                                <div class="product-caption">ボルロックワッシャ</div>
+                                <p class="product-desc">ナットやボルト頭部と接合面を強力にグリップし、初期軸力の低下や緩みを物理的に防ぎます。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="product-item">
+                            <div class="product-img-wrapper">
+                                <img src="tension_nut.jpg" alt="テンションナット">
+                            </div>
+                            <div class="product-text-area">
+                                <div class="product-caption">テンションナット</div>
+                                <p class="product-desc">高精度な軸力管理が求められる大型ボルトや重要締結部に最適な、均一な締め付けをサポートする特殊ナットです。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">お問い合わせ</h2>
+            <p class="contact-lead">
+                金属加工のご相談、お見積りのご依頼など、まずはお気軽にお問い合わせください。
+            </p>
+            
+            <div class="contact-info-box">
+                <p class="contact-staff">【お問い合わせ担当者】 角藤（かくとう）・土方（ひじかた）</p>
+                <p>受付時間：平日 8:00 〜 17:00</p>
+            </div>
+
+            <div class="contact-buttons">
+                <a href="tel:0862933433" class="btn-action btn-tel">
+                    📞 TEL: 086-293-3433
+                </a>
+                <a href="mailto:info@fujimoto-tk.co.jp?subject=ホームページからのお問い合わせ" class="btn-action btn-email">
+                    ✉ メールでお問い合わせ
+                </a>
+            </div>
+            <div style="text-align: center;">
+                <span class="fax-text">FAX: 086-293-3356</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-company">
+                    <h4>株式会社藤本鉄工所</h4>
+                    <p>安心と信頼を支える金属加工のスペシャリスト</p>
+                </div>
+                <div class="footer-info">
+                    <p>〒701-0164 岡山県岡山市北区撫川1506-2</p>
+                    <p>TEL : 086-293-3433 / FAX : 086-293-3356</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 Fujimoto Iron Works Co., Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navTabs = document.getElementById('navTabs');
+            const navLinks = navTabs.querySelectorAll('a');
+
+            // メニューボタンのクリックイベント
+            menuToggle.addEventListener('click', function() {
+                menuToggle.classList.toggle('active');
+                navTabs.classList.toggle('active');
+            });
+
+            // メニュー内のリンクをクリックした時、メニューを閉じる
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    menuToggle.classList.remove('active');
+                    navTabs.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
